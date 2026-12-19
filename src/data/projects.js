@@ -8,6 +8,7 @@ export const featuredProjects = [
       "Sistem informasi layanan fakultas untuk mengelola pengajuan dan data akademik secara terpusat.",
     tech: ["React", "Tailwind"],
     gradient: "from-violet-500 to-pink-500",
+    image: "/projects/silfak.jpg",
     url: "#",
   },
   {
@@ -17,6 +18,7 @@ export const featuredProjects = [
       "Aplikasi pemesanan kantin dengan menu digital, keranjang, dan pelacakan status pesanan.",
     tech: ["Laravel", "MySQL"],
     gradient: "from-cyan-400 to-blue-500",
+    image: "/projects/kantin-digital.jpg",
     url: "#",
   },
   {
@@ -26,6 +28,7 @@ export const featuredProjects = [
       "Website supply chain management untuk memantau bahan baku, produksi, dan distribusi pabrik tahu.",
     tech: ["React", "Tailwind","Supabase"],
     gradient: "from-amber-500 to-red-500",
+    image: "/projects/sentra-tahu-scm.jpg",
     url: "#",
   },
 ];

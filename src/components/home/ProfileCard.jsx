@@ -1,6 +1,12 @@
+import { motion } from "motion/react";
+import { fadeUp } from "../animation/variants.js";
+
 export default function ProfileCard({ photo }) {
   return (
-    <div className="relative min-h-[420px] overflow-hidden rounded-[32px] bg-gradient-to-b from-violet-500 via-sky-400 to-cyan-400">
+    <motion.div
+      {...fadeUp(0.15)}
+      className="relative min-h-[420px] overflow-hidden rounded-[32px] bg-gradient-to-b from-violet-500 via-sky-400 to-cyan-400"
+    >
       {photo ? (
         <>
           <img
@@ -25,6 +31,6 @@ export default function ProfileCard({ photo }) {
         <p className="font-semibold">Erlang Yudantara</p>
         <p className="text-xs text-white/80">Web Developer</p>
       </div>
-    </div>
+    </motion.div>
   );
 }

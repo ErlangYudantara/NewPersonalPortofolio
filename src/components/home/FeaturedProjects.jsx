@@ -1,4 +1,5 @@
 import ProjectCard from "./ProjectCard.jsx";
+import AnimatedHeading from "../animation/AnimatedHeading.jsx";
 import { featuredProjects } from "../../data/projects.js";
 
 export default function FeaturedProjects() {
@@ -9,7 +10,9 @@ export default function FeaturedProjects() {
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium tracking-[0.2em] text-accent">SELECTED WORK</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Featured Projects</h2>
+          <AnimatedHeading className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+            Featured Projects
+          </AnimatedHeading>
         </div>
         <a
           href="#projects"
@@ -22,7 +25,9 @@ export default function FeaturedProjects() {
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
         <ProjectCard project={main} layout="featured" />
         <div className="grid gap-4">
-          {others.map((p) => <ProjectCard key={p.id} project={p} />)}
+          {others.map((p, i) => (
+            <ProjectCard key={p.id} project={p} delay={(i + 1) * 0.12} />
+          ))}
         </div>
       </div>
     </section>
