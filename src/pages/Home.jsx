@@ -1,5 +1,6 @@
 import Background from "../components/layout/Background.jsx";
 import Navbar from "../components/layout/Navbar.jsx";
+import BottomTabBar from "../components/layout/BottomTabBar.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Hero from "../components/home/Hero.jsx";
 import ProfileCard from "../components/home/ProfileCard.jsx";
@@ -11,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Background />
-      <div id="home" className="mx-auto max-w-[1200px] px-4 pt-4 sm:px-6">
+      <div id="home" className="mx-auto max-w-[1200px] px-4 pb-28 pt-4 sm:px-6 md:pb-0">
         <Navbar active="Home" />
 
         <main className="mt-4 space-y-16">
@@ -30,6 +31,8 @@ export default function Home() {
 
         <Footer />
       </div>
+
+      <BottomTabBar active="Home" />
     </>
   );
 }

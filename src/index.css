@@ -22,6 +22,7 @@
 }
 
 /* Mode terang */
+/* Mode terang */
 [data-theme="light"] {
   color-scheme: light;
   --page: #f4f4f5;
@@ -37,7 +38,7 @@
   --inverse-fg: #ffffff;
   --inverse-hover: #262626;
   --accent: #0891b2;
-  --blob: #a1a1aa;
+  --blob: #27272a;
 }
 
 @theme inline {
@@ -58,7 +59,6 @@
   --color-blob: var(--blob);
 }
 
-html { scroll-behavior: smooth; }
 
 body {
   background: var(--page);
@@ -67,6 +67,3 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
