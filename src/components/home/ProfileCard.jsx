@@ -1,0 +1,30 @@
+export default function ProfileCard({ photo }) {
+  return (
+    <div className="relative min-h-[420px] overflow-hidden rounded-[32px] bg-gradient-to-b from-violet-500 via-sky-400 to-cyan-400">
+      {photo ? (
+        <>
+          <img
+            src={photo}
+            alt="Erlang Yudantara"
+            className="absolute inset-0 size-full origin-top scale-110 object-cover object-top"
+          />
+          {/* gradasi bawah: menutup lantai studio dan membuat kartu nama terbaca */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
+          />
+        </>
+      ) : (
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-8xl font-extrabold tracking-tight">EY</span>
+          <span className="mt-2 text-sm">Replace with your photo</span>
+        </div>
+      )}
+
+      <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-black/30 px-4 py-3 text-white backdrop-blur-md">
+        <p className="font-semibold">Erlang Yudantara</p>
+        <p className="text-xs text-white/80">Web Developer</p>
+      </div>
+    </div>
+  );
+}
