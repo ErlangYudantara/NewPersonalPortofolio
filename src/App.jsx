@@ -1,13 +1,25 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { MotionConfig } from "motion/react";
+import { MusicProvider } from "./context/MusicProvider.jsx";
 import SmoothScroll from "./components/animation/SmoothScroll.jsx";
 import Home from "./pages/Home.jsx";
+import About from "./pages/About.jsx";
+import ComingSoon from "./pages/ComingSoon.jsx";
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll>
-        <Home />
-      </SmoothScroll>
+      <MusicProvider>
+        <BrowserRouter>
+          <SmoothScroll>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="*" element={<ComingSoon />} />
+            </Routes>
+          </SmoothScroll>
+        </BrowserRouter>
+      </MusicProvider>
     </MotionConfig>
   );
 }

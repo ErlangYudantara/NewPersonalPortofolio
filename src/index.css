@@ -66,4 +66,16 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
+/* Transisi tema: lingkaran melebar dari tombol, bukan crossfade bawaan */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
+/* Matikan transisi warna biasa selama pergantian, supaya warna tidak bercampur */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
