@@ -1,7 +1,11 @@
 import { motion } from "motion/react";
 import { fadeUp } from "../animation/variants.js";
 
-export default function ProfileCard({ photo }) {
+export default function ProfileCard({
+  photo,
+  title = "Erlang Yudantara",
+  subtitle = "Web Developer",
+}) {
   return (
     <motion.div
       {...fadeUp(0.15)}
@@ -14,7 +18,6 @@ export default function ProfileCard({ photo }) {
             alt="Erlang Yudantara"
             className="absolute inset-0 size-full origin-top scale-110 object-cover object-top"
           />
-          {/* gradasi bawah: menutup lantai studio dan membuat kartu nama terbaca */}
           <div
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
@@ -28,8 +31,8 @@ export default function ProfileCard({ photo }) {
       )}
 
       <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/25 bg-black/30 px-4 py-3 text-white backdrop-blur-md">
-        <p className="font-semibold">Erlang Yudantara</p>
-        <p className="text-xs text-white/80">Web Developer</p>
+        <p className="truncate font-semibold">{title}</p>
+        <p className="text-xs text-white/80">{subtitle}</p>
       </div>
     </motion.div>
   );

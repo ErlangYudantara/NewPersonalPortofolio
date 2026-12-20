@@ -8,10 +8,15 @@ export default function ThemeToggle() {
   const Icon = isDark ? Sun : Moon;
   const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
+  const handleClick = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
+
   return (
     <motion.button
       type="button"
-      onClick={toggle}
+      onClick={handleClick}
       aria-label={label}
       title={label}
       whileHover={{ rotate: 15 }}

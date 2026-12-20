@@ -1,0 +1,1 @@
+export const spotifyUrl = "https://open.spotify.com/playlist/0ZDMeiejBXnNZaVR7cryHM?si=2872da77110f40ce";
