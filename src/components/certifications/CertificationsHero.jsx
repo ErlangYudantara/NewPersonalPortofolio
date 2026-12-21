@@ -23,7 +23,7 @@ export default function CertificationsHero() {
   const organizations = new Set(certificates.map((c) => c.issuer)).size;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <motion.div
         {...fadeUp()}
         className="rounded-[32px] border border-line bg-card/95 p-8 sm:col-span-2 md:p-11"

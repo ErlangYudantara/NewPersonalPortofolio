@@ -10,14 +10,14 @@ export default function CertificateCard({ cert, wide = false, delay = 0, classNa
     <motion.article
       {...fadeUp(delay)}
       {...hoverLift}
-      className={`flex h-full flex-col rounded-[32px] border border-line bg-card/95 p-4 ${className}`}
+      className={`flex h-full min-w-0 flex-col rounded-[32px] border border-line bg-card/95 p-4 ${className}`}
     >
       <CertThumb
         cert={cert}
         className={wide ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3]"}
       />
 
-      <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+      <div className="flex min-w-0 flex-1 flex-col px-2 pb-2 pt-4">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
@@ -31,11 +31,16 @@ export default function CertificateCard({ cert, wide = false, delay = 0, classNa
           </div>
         </div>
 
-        <h3 className="mt-4 text-xl font-semibold leading-snug">{title}</h3>
+        <h3 className="mt-4 break-words text-xl font-semibold leading-snug">{title}</h3>
 
         <div className="mt-auto pt-5">
           <div className="flex items-center justify-between gap-3 border-t border-line pt-4 text-xs">
-            <span className="truncate text-muted">{credentialId ? `ID: ${credentialId}` : ""}</span>
+            <span
+              title={credentialId ? `ID: ${credentialId}` : undefined}
+              className="min-w-0 flex-1 truncate text-muted"
+            >
+              {credentialId ? `ID: ${credentialId}` : ""}
+            </span>
 
             {url ? (
               <a
