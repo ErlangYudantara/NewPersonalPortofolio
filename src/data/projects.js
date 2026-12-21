@@ -50,7 +50,7 @@ export const projects = [
     description: "Mypersonal portfolio website.", // TODO
     tech: ["React JS", "Tailwind CSS", "JavaScript", "PostgreSQL", "Supabase"], // TODO
     gradient: "from-sky-400 to-indigo-500",
-    url: "https://portofolio-erlang-yudantara-2026.vercel.app/",
+    url: "https://erlangyudantara.vercel.app/",
     featured: false,
   },
   {
