@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { MessageCircle } from "lucide-react";
 import { motion } from "motion/react";
 import MessageForm from "./MessageForm.jsx";
@@ -7,12 +7,15 @@ import OwnerAccess from "./OwnerAccess.jsx";
 import useMessages from "../../hooks/useMessages.js";
 import { fadeUp } from "../animation/variants.js";
 
-const PAGE_SIZE = 10;
-
 export default function ConversationCard({ formRef }) {
   const { threads, total, identity, status, mode, actions, retry } = useMessages();
-  const [visible, setVisible] = useState(PAGE_SIZE);
-  const remaining = threads.length - visible;
+  const listRef = useRef(null);
+
+  // Setelah mengirim pesan baru, kembali ke atas tempat pesan terbaru muncul
+  const send = async (payload) => {
+    await actions.send(payload);
+    listRef.current?.scrollTo({ top: 0 });
+  };
 
   return (
     <motion.section
@@ -28,8 +31,15 @@ export default function ConversationCard({ formRef }) {
         </span>
       </h2>
 
+      {mode === "local" && (
+        <p className="mt-4 rounded-2xl border border-line bg-surface px-4 py-3 text-xs leading-relaxed text-muted">
+          Demo mode: messages are saved in this browser only. Connect Supabase to make them
+          visible to everyone.
+        </p>
+      )}
+
       <div ref={formRef} className="mt-5">
-        <MessageForm mode="new" identity={identity} onSubmit={actions.send} />
+        <MessageForm mode="new" identity={identity} onSubmit={send} />
       </div>
 
       <div className="mt-6 border-t border-line">
@@ -60,24 +70,20 @@ export default function ConversationCard({ formRef }) {
         )}
 
         {status === "ready" && threads.length > 0 && (
-          <>
+          <div
+            ref={listRef}
+            data-lenis-prevent
+            role="region"
+            aria-label="Messages"
+            tabIndex={0}
+            className="max-h-[min(32rem,60vh)] overflow-y-auto overscroll-contain pr-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [scrollbar-color:var(--line)_transparent] [scrollbar-width:thin]"
+          >
             <ul className="divide-y divide-line">
-              {threads.slice(0, visible).map((thread) => (
+              {threads.map((thread) => (
                 <Thread key={thread.id} thread={thread} identity={identity} actions={actions} />
               ))}
             </ul>
-            {remaining > 0 && (
-              <div className="pt-4 text-center">
-                <button
-                  type="button"
-                  onClick={() => setVisible((v) => v + PAGE_SIZE)}
-                  className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-accent"
-                >
-                  Show more messages ({remaining} left)
-                </button>
-              </div>
-            )}
-          </>
+          </div>
         )}
       </div>
 
