@@ -1,9 +1,11 @@
+import { Link } from "react-router-dom";
 import ProjectCard from "./ProjectCard.jsx";
 import AnimatedHeading from "../animation/AnimatedHeading.jsx";
 import { featuredProjects } from "../../data/projects.js";
 
 export default function FeaturedProjects() {
   const [main, ...others] = featuredProjects;
+  if (!main) return null;
 
   return (
     <section id="projects" className="scroll-mt-28">
@@ -14,12 +16,12 @@ export default function FeaturedProjects() {
             Featured Projects
           </AnimatedHeading>
         </div>
-        <a
-          href="#projects"
+        <Link
+          to="/projects"
           className="rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-fg transition-colors hover:bg-surface-hover"
         >
           View all projects
-        </a>
+        </Link>
       </div>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
