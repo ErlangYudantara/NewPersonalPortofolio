@@ -5,11 +5,12 @@ export default function ProfileCard({
   photo,
   title = "Erlang Yudantara",
   subtitle = "Web Developer",
+  className = "min-h-[420px]",
 }) {
   return (
     <motion.div
       {...fadeUp(0.15)}
-      className="relative min-h-[420px] overflow-hidden rounded-[32px] bg-gradient-to-b from-violet-500 via-sky-400 to-cyan-400"
+      className={`relative overflow-hidden rounded-[32px] bg-gradient-to-b from-violet-500 via-sky-400 to-cyan-400 ${className}`}
     >
       {photo ? (
         <>
