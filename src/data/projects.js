@@ -29,7 +29,7 @@ export const projects = [
     title: "Web Pabrik Sentra Tahu SCM",
     description:
       "Supply chain management app for raw material procurement, production planning, inventory, and distribution.",
-    tech: ["React", "Supabase"],
+    tech: ["React", "Tailwind","Supabase"],
     gradient: "from-amber-500 to-red-500",
     url: "https://apps-scm-sentra-tahu-tempe.vercel.app/",
     featured: true,
