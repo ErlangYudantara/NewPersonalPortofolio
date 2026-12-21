@@ -40,7 +40,7 @@ export default function ProjectGrid() {
   return (
     <section ref={gridRef} aria-label="Projects" className="scroll-mt-28">
       {/* key={page}: animasi masuk diputar ulang tiap pindah halaman */}
-      <div key={page} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div key={page} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((project, i) => (
           <ProjectCard
             key={project.id}
