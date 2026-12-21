@@ -8,7 +8,7 @@ export const projects = [
     title: "SILFAK",
     description:
       "Campus facility reporting and monitoring platform built with React.js and Tailwind CSS.",
-    tech: ["React", "Tailwind"],
+    tech: ["React", "Tailwind", "JavaScript"],
     gradient: "from-violet-500 to-pink-500",
     url: "https://silfak.vercel.app/",
     featured: true,
@@ -18,7 +18,7 @@ export const projects = [
     title: "Kantin Digital",
     description:
       "Digital canteen ordering website with three user roles: Buyer, Seller, and Super Admin.",
-    tech: ["Laravel", "MySQL"],
+    tech: ["Laravel", "JavaScript", "MySQL"],
     gradient: "from-cyan-400 to-blue-500",
     url: "https://kantindigital-upnvj.kesug.com/?i=1",
     // image: "/projects/kantin-digital.jpg", // aktifkan kalau preview otomatis kosong
@@ -29,7 +29,7 @@ export const projects = [
     title: "Web Pabrik Sentra Tahu SCM",
     description:
       "Supply chain management app for raw material procurement, production planning, inventory, and distribution.",
-    tech: ["React", "Tailwind","Supabase"],
+    tech: ["React", "Tailwind","JavaScript", "PostgreSQL", "Supabase"],
     gradient: "from-amber-500 to-red-500",
     url: "https://apps-scm-sentra-tahu-tempe.vercel.app/",
     featured: true,
@@ -47,8 +47,8 @@ export const projects = [
   {
     id: "portfolio-2026",
     title: "Personal Portfolio",
-    description: "My earlier personal portfolio website.", // TODO
-    tech: ["HTML", "CSS", "JavaScript"], // TODO
+    description: "Mypersonal portfolio website.", // TODO
+    tech: ["React JS", "Tailwind CSS", "JavaScript", "PostgreSQL", "Supabase"], // TODO
     gradient: "from-sky-400 to-indigo-500",
     url: "https://portofolio-erlang-yudantara-2026.vercel.app/",
     featured: false,
