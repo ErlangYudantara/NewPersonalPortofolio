@@ -8,7 +8,7 @@ export const projects = [
     title: "SILFAK",
     description:
       "Campus facility reporting and monitoring platform built with React.js and Tailwind CSS.",
-    tech: ["React", "Tailwind", "JavaScript"],
+    tech: ["React", "Typescript", "JavaScript","PostgreSQL","Express"],
     gradient: "from-violet-500 to-pink-500",
     url: "https://silfak.vercel.app/",
     featured: true,

@@ -3,17 +3,8 @@ import { MusicContext } from "./MusicContext.js";
 import { spotifyUrl } from "../data/spotify.js";
 import { parseSpotify, loadSpotifyApi } from "../lib/spotify.js";
 
-const KEY = "music-autoplay";
 const HEIGHT = 152;
 const target = parseSpotify(spotifyUrl);
-
-const readAutoplay = () => {
-  try {
-    return localStorage.getItem(KEY) !== "off";
-  } catch {
-    return true;
-  }
-};
 
 export function MusicProvider({ children }) {
   const wrapRef = useRef(null); // pembungkus player yang tidak pernah dipindah/dihapus
@@ -21,14 +12,22 @@ export function MusicProvider({ children }) {
   const controllerRef = useRef(null);
   const slotRef = useRef(null); // tempat kosong di kartu Home yang ditimpa player
   const [status, setStatus] = useState(target ? "loading" : "invalid"); // loading | ready | error | invalid
-  const [autoplay, setAutoplay] = useState(readAutoplay);
 
   // Dipakai sebagai ref oleh kartu di Home
   const registerSlot = useCallback((el) => {
     slotRef.current = el;
   }, []);
 
-  // Pasang player Spotify sekali, di level aplikasi
+  // Bersihkan pilihan "putar otomatis" lama dari versi sebelumnya
+  useEffect(() => {
+    try {
+      localStorage.removeItem("music-autoplay");
+    } catch {
+      /* abaikan */
+    }
+  }, []);
+
+  // Pasang player Spotify sekali, di level aplikasi (tanpa memutar apa pun)
   useEffect(() => {
     if (!target) return;
     const mount = mountRef.current;
@@ -64,7 +63,7 @@ export function MusicProvider({ children }) {
     };
   }, []);
 
-  // Posisikan player: menimpa kartu di Home, atau disembunyikan (tetap berbunyi) di halaman lain
+  // Posisikan player: menimpa kartu di Home, atau disembunyikan (tetap berbunyi kalau sedang diputar) di halaman lain
   useEffect(() => {
     let raf;
     const tick = () => {
@@ -106,31 +105,7 @@ export function MusicProvider({ children }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // Simpan pilihan putar otomatis
-  useEffect(() => {
-    try {
-      localStorage.setItem(KEY, autoplay ? "on" : "off");
-    } catch {
-      /* abaikan */
-    }
-  }, [autoplay]);
-
-  // Coba putar pada interaksi pertama pengunjung di halaman mana pun (syarat browser)
-  useEffect(() => {
-    if (!autoplay || status !== "ready") return;
-    const start = () => controllerRef.current?.play();
-    window.addEventListener("pointerdown", start, { once: true });
-    window.addEventListener("keydown", start, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", start);
-      window.removeEventListener("keydown", start);
-    };
-  }, [autoplay, status]);
-
-  const value = useMemo(
-    () => ({ status, autoplay, setAutoplay, registerSlot }),
-    [status, autoplay, registerSlot]
-  );
+  const value = useMemo(() => ({ status, registerSlot }), [status, registerSlot]);
 
   return (
     <MusicContext.Provider value={value}>
@@ -143,7 +118,7 @@ export function MusicProvider({ children }) {
       >
         <div ref={mountRef} className={status === "error" ? "hidden" : ""} />
 
-        {/* Cadangan kalau skrip Spotify diblokir: iframe embed biasa */}
+        {/* Cadangan kalau skrip Spotify diblokir: iframe embed biasa (tanpa autoplay) */}
         {status === "error" && target && (
           <iframe
             title="Spotify player"
@@ -151,7 +126,7 @@ export function MusicProvider({ children }) {
             width="100%"
             height={HEIGHT}
             style={{ border: 0 }}
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           />
         )}
       </div>

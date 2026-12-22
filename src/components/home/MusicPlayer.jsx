@@ -7,7 +7,7 @@ import { fadeUp } from "../animation/variants.js";
 const HEIGHT = 152;
 
 export default function MusicPlayer() {
-  const { status, autoplay, setAutoplay, registerSlot } = useMusic();
+  const { status, registerSlot } = useMusic();
 
   return (
     <motion.section
@@ -18,25 +18,14 @@ export default function MusicPlayer() {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h2 className="text-xs font-medium tracking-[0.2em] text-muted">ON REPEAT</h2>
 
-        <div className="flex items-center gap-4 text-xs text-muted">
-          <label className="inline-flex cursor-pointer items-center gap-2">
-            <input
-              type="checkbox"
-              checked={autoplay}
-              onChange={(e) => setAutoplay(e.target.checked)}
-              className="size-3.5 accent-accent"
-            />
-            Start on first tap
-          </label>
-          <a
-            href={spotifyUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 hover:text-accent"
-          >
-            Open on Spotify <ArrowUpRight size={12} aria-hidden="true" />
-          </a>
-        </div>
+        <a
+          href={spotifyUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 text-xs text-muted hover:text-accent"
+        >
+          Open on Spotify <ArrowUpRight size={12} aria-hidden="true" />
+        </a>
       </div>
 
       {/* Tempat kosong: player Spotify melayang tepat di atas area ini */}
