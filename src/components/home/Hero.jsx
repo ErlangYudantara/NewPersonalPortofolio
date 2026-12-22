@@ -10,11 +10,6 @@ export default function Hero() {
       {...fadeUp()}
       className="flex flex-col justify-center rounded-[32px] border border-line bg-card/95 p-8 md:p-12"
     >
-      <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-fg">
-        <span className="size-2 rounded-full bg-emerald-400" />
-        Available for freelance work
-      </span>
-
       <p className="mt-6 text-lg text-accent">Hi, I'm Erlang Yudantara</p>
 
       <AnimatedHeading
