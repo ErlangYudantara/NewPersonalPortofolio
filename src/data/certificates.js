@@ -102,4 +102,13 @@ export const certificates = [
     gradient: "from-blue-500 to-cyan-400",
     url: "https://drive.google.com/file/d/1zAQnF9Svuv224_LzC-VkO1Y8b6qgSlq8/view?usp=drivesdk",
   },
+  {
+    id: "cert-12",
+    title: "Data Science Basic", // TODO
+    issuer: "KSM Veterantech", // TODO
+    issued: "Nov 23, 2026", // TODO
+    credentialId: "047/A/SC-II/KSM-VTECH/UN61/XII/2026",
+    gradient: "from-blue-500 to-cyan-400",
+    url: "https://drive.google.com/file/d/1xeQmh0uUZVTHcXkpoMfISuiE5VtnBSgb/view?usp=drive_link",
+  },
 ];
