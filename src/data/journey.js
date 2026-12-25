@@ -6,7 +6,7 @@ export const journey = [
     period: "2025 — Present",
     title: "Bachelor's Degree in Information Systems",
     org: "UPN Veteran Jakarta",
-    logo: "../public/logos/logo_upnvj.png",
+    logo: "/logos/logo_upnvj.png",
     description:
       "Currently pursuing a Bachelor's Degree in Information Systems at the Faculty of Computer Science, UPN Veteran Jakarta. I have gained knowledge in information technology, systems analysis and design, IT management, and web application development, along with practical experience through academic projects and industry visits.",
     activitiesHeading: "Academic Projects & Activities",
@@ -58,7 +58,7 @@ export const journey = [
     period: "2022 — 2025",
     title: "Senior High School",
     org: "SMA Bunda Kandung Jakarta",
-    logo: "../public/logos/logo_bk.png",
+    logo: "/logos/logo_bk.png",
     description:
       "Completed my secondary education at SMA Bunda Kandung Jakarta under the Merdeka Curriculum. During my studies, I began developing an interest in technology while gaining experience in school event organization and technical support activities.",
     activitiesHeading: "School Activities & Experience",
