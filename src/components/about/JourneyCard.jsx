@@ -1,9 +1,10 @@
 import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { RotateCw, ArrowLeft } from "lucide-react";
+import OrgLogo from "./OrgLogo.jsx";
 
 export default function JourneyCard({ item, onFlipChange, decorative = false }) {
-  const { period, title, org, description, activitiesHeading, activities } = item;
+  const { period, title, org, logo, description, activitiesHeading, activities } = item;
   const [flipped, setFlipped] = useState(false);
   const backId = useId();
 
@@ -34,7 +35,10 @@ export default function JourneyCard({ item, onFlipChange, decorative = false }) 
             flipped ? "pointer-events-none" : ""
           }`}
         >
-          <span className="block text-sm font-medium text-accent">{period}</span>
+          <span className="flex items-start justify-between gap-3">
+            <span className="block pt-1 text-sm font-medium text-accent">{period}</span>
+            <OrgLogo logo={logo} />
+          </span>
           <span className="mt-3 block text-2xl font-semibold leading-snug">{title}</span>
           <span className="mt-3 block text-sm font-medium">{org}</span>
           <span className="mt-2 line-clamp-6 text-sm leading-relaxed text-muted">
