@@ -3,7 +3,7 @@ export const profile = {
   email: "erlangyudantara7@gmail.com",
   github: "ErlangYudantara",
   bio: [
-    "I'm Erlang Yudantara, a web developer who turns real problems into simple, usable products. I build with React and Tailwind on the front end, and Laravel, Supabase and MySQL behind it.",
-    "Recent work includes SILFAK, Kantin Digital and a supply chain website for Sentra Tahu. I keep learning through courses and side projects, because good products come from curiosity, clear communication and attention to small details.",
+    "Hey there! I'm Erlang Yudantara, an Information Systems undergraduate student at UPN 'Veteran' Jakarta. You can simply call me Erlang! I'm passionate about web development and love turning ideas into interactive, user-friendly, and meaningful digital experiences.",
+    "Currently, I'm developing my skills in both Front-End and Back-End Development through various projects, from building responsive websites and integrating APIs to managing databases. For me, coding is about continuous learning, solving problems, and creating something useful that makes a difference.",
   ],
 };
